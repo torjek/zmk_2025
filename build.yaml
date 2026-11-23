@@ -26,7 +26,8 @@ include:
     shield: v4_2_da_simple_left
     artifact-name: v4_2_da_simple_left_firmware
 
-  # 3. Settings Reset (Wipes Bluetooth memory)
+  # 3. Settings Reset: wipes the saved settings (ZMK Studio's key changes). Bluetooth off here too.
   - board: monogreen
     shield: settings_reset
+    cmake-args: -DCONFIG_ZMK_BLE=n
     artifact-name: settings_reset_firmware
