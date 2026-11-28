@@ -6,9 +6,11 @@
  *    |_|  |_|\___/|_| |_|\___/ |_| \__, | .__/|_|___/\__|
  *    \_______________________/     |___/|_|              
  *
- * The keymap every MonoTypist language shares: behaviours, macros, and the two generated parts of one
- * language. A language's keymap (config/boards/shields/v4_2_<lang>/v4_2_<lang>.keymap, itself written by
- * tools/gen-keymap.mjs) names those parts in MT_COMBOS and MT_LAYERS and then includes this file.
+ * The keymap every MonoTypist language shares: behaviours, macros, the combos of all the languages, and
+ * the generated layer tables of one language. A language's keymap (config/boards/shields/v4_2_<lang>/
+ * v4_2_<lang>.keymap, itself written by tools/gen-keymap.mjs) names the combos (monotypist.combos.dtsi)
+ * in MT_COMBOS and its layers in MT_LAYERS, then includes this file. The layers are only the keyboard's
+ * starting point: the layout editor writes another language's layers over them.
  */
 
 #if !defined(MT_COMBOS) || !defined(MT_LAYERS)

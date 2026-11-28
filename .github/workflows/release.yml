@@ -1,8 +1,8 @@
 name: Release firmware
 # A tag starting with "v" (for example v1.0.0) builds the firmware and attaches it to a GitHub release
 # under names that never change, so the website can link to
-#   https://github.com/torjek/zmk_2025/releases/latest/download/monotypist-left-en.uf2
-# (and -da, -hu, settings-reset.uf2) for ever. Tagging is the owner's call.
+#   https://github.com/torjek/zmk_2025/releases/latest/download/monotypist-left.uf2
+# (and settings-reset.uf2) for ever. One file serves every language: the layout editor sets the language. Tagging is the owner's call.
 on:
   push:
     tags: ["v*"]
@@ -35,9 +35,7 @@ jobs:
       - name: Give the files their lasting names
         run: |
           mkdir release
-          cp built/v4_2_us_macro_left_firmware.uf2 release/monotypist-left-en.uf2
-          cp built/v4_2_da_macro_left_firmware.uf2 release/monotypist-left-da.uf2
-          cp built/v4_2_hu_macro_left_firmware.uf2 release/monotypist-left-hu.uf2
+          cp built/monotypist_left_firmware.uf2 release/monotypist-left.uf2
           cp built/settings_reset_firmware.uf2 release/settings-reset.uf2
           ls -l release
       - name: Publish the release
@@ -47,4 +45,4 @@ jobs:
           gh release create "$GITHUB_REF_NAME" release/*.uf2 \
             --repo "$GITHUB_REPOSITORY" \
             --title "MonoTypist firmware $GITHUB_REF_NAME" \
-            --notes "Firmware for the left-hand MonoTypist: monotypist-left-en.uf2 (English), -da (Danish), -hu (Hungarian), and settings-reset.uf2, which clears the stored Bluetooth pairings. ZMK Studio works over the USB cable."
+            --notes "Firmware for the left-hand MonoTypist: monotypist-left.uf2, for every language (it starts in English; set the language in the layout editor at monotypist.com/editor/), and settings-reset.uf2, which clears the key changes saved on the keyboard (the language among them). ZMK Studio works over the USB cable."

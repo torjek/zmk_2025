@@ -1,20 +1,23 @@
 include:
-  # 1. The shipped firmware, one per language, with ZMK Studio over USB (the snippet opens the USB
-  #    connection; the rest of the Studio settings are in each language's _left.conf).
+  # 1. The shipped firmware: one file for every language, with ZMK Studio over USB (the snippet opens
+  #    the USB connection; the rest of the Studio settings are in the _left.conf). It starts with the
+  #    English layers; the layout editor on the website switches it to Danish/Norwegian or Hungarian
+  #    (the combos of all three are in it). The Hungarian and Danish builds check that those keymaps
+  #    still build; they are not released.
+  - board: monogreen
+    shield: v4_2_us_left
+    snippet: studio-rpc-usb-uart
+    artifact-name: monotypist_left_firmware
+
   - board: monogreen
     shield: v4_2_hu_left
     snippet: studio-rpc-usb-uart
-    artifact-name: v4_2_hu_macro_left_firmware
+    artifact-name: check_v4_2_hu_left
 
   - board: monogreen
     shield: v4_2_da_left
     snippet: studio-rpc-usb-uart
-    artifact-name: v4_2_da_macro_left_firmware
-
-  - board: monogreen
-    shield: v4_2_us_left
-    snippet: studio-rpc-usb-uart
-    artifact-name: v4_2_us_macro_left_firmware
+    artifact-name: check_v4_2_da_left
 
   # 2. Simple Mode (Numbers instead of Macros). Left as they were until it is decided whether to keep
   #    them (IMPLEMENTATION_PLAN.md, open decision 5): no Studio.

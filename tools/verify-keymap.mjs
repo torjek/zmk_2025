@@ -3,7 +3,10 @@
 //   node tools/verify-keymap.mjs [revision]
 // Passes when every layer table (both SIMPLE_MODE variants) is the same binding for binding, and every
 // combo has the same keys, timing and slow-release and sends the same key: an "&lpos" combo must point
-// at the very layer and position whose binding the old macro tapped.
+// at the very layer and position whose binding the old macro tapped. Since the combos are shared by every
+// language, a keymap may also have combos the old one did not: each must be another language's, an
+// "&lpos" combo landing on a key this language leaves transparent or empty (it then types what holding
+// the thumb key would).
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -36,7 +39,11 @@ for (const lang of ['hu', 'da']) {
   let same = 0;
   for (const v of ['normal', 'simple']) for (const l of LAYERS) vo[v][l].forEach((b, i) => { if (vn[v][l][i] !== b) fail(`${lang} ${v} ${l}[${i}]: ${vn[v][l][i]} != ${b}`); else same++; });
   if (now.sensor !== old.sensor) fail(`${lang} sensor ${now.sensor} != ${old.sensor}`);
-  if (now.combos.length !== old.combos.length) fail(`${lang}: ${now.combos.length} combos, before ${old.combos.length}`);
+  for (const n of now.combos.filter((c) => !old.combos.some((o) => o.name === c.name))) {
+    const t = comboTarget(n, now);
+    const b = t.why ? null : vn.normal[t.layer][t.position];
+    if (t.why || !/^&lpos /.test(n.binding) || !['&trans', '&none'].includes(b)) fail(`${lang} ${n.name}: added, and lands on ${t.why ?? b}`);
+  }
   for (const o of old.combos) {
     const n = now.combos.find((c) => c.name === o.name);
     if (!n) { fail(`${lang} ${o.name} missing`); continue; }

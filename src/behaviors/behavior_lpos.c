@@ -69,6 +69,53 @@ static const struct behavior_parameter_metadata metadata = {
 
 #endif /* IS_ENABLED(CONFIG_ZMK_BEHAVIOR_METADATA) */
 
+/*
+ * The key at a position of a layer. Where the layer is "Transparent" there, the key of the next
+ * active layer below, down to the default layer: what the position sends while the thumb key is
+ * held. One firmware carries the combos of every language, so a combo can land on a position its
+ * language leaves transparent; it then types what holding the thumb would.
+ */
+#if DT_HAS_COMPAT_STATUS_OKAY(zmk_behavior_transparent)
+#define LPOS_TRANS DEVICE_DT_NAME(DT_INST(0, zmk_behavior_transparent))
+static bool lpos_is_trans(const struct zmk_behavior_binding *b) {
+    return b != NULL && b->behavior_dev != NULL && strcmp(b->behavior_dev, LPOS_TRANS) == 0;
+}
+#else
+static bool lpos_is_trans(const struct zmk_behavior_binding *b) {
+    ARG_UNUSED(b);
+    return false;
+}
+#endif
+
+static const struct zmk_behavior_binding *lpos_find(zmk_keymap_layer_id_t layer, uint16_t position) {
+    const struct zmk_behavior_binding *found = zmk_keymap_get_layer_binding_at_idx(layer, position);
+    if (!lpos_is_trans(found)) {
+        return found;
+    }
+    bool below = false;
+    for (int idx = ZMK_KEYMAP_LAYERS_LEN - 1; idx >= 0; idx--) {
+        const zmk_keymap_layer_id_t id = zmk_keymap_layer_index_to_id(idx);
+        if (id == ZMK_KEYMAP_LAYER_ID_INVAL) {
+            continue;
+        }
+        if (id == layer) {
+            below = true;
+            continue;
+        }
+        if (!below || !zmk_keymap_layer_active(id)) {
+            continue;
+        }
+        found = zmk_keymap_get_layer_binding_at_idx(id, position);
+        if (!lpos_is_trans(found)) {
+            return found;
+        }
+        if (id == zmk_keymap_layer_default()) {
+            break;
+        }
+    }
+    return NULL;
+}
+
 static int lpos_keymap_binding_pressed(struct zmk_behavior_binding *binding,
                                        struct zmk_behavior_binding_event event) {
     const zmk_keymap_layer_id_t layer = binding->param1;
@@ -81,7 +128,7 @@ static int lpos_keymap_binding_pressed(struct zmk_behavior_binding *binding,
         return err;
     }
 
-    const struct zmk_behavior_binding *found = zmk_keymap_get_layer_binding_at_idx(layer, position);
+    const struct zmk_behavior_binding *found = lpos_find(layer, position);
     if (found == NULL || found->behavior_dev == NULL) {
         LOG_WRN("lpos: no key at position %d on layer %d", position, layer);
         return ZMK_BEHAVIOR_OPAQUE;
