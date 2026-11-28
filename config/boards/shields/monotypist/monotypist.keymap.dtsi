@@ -120,7 +120,9 @@
 
     // The language's layer tables, generated from layout/<lang>.json.
     #include MT_LAYERS
-
-    // After them, the layer that keeps the layout editor's macros (generated, the same for every language).
-    #include "monotypist.storage.dtsi"
 };
+
+// After them, the layer that keeps the layout editor's macros (generated, the same for every language).
+// It has its own "/ { }" block: inside the one above, a second "keymap" node would be a duplicate,
+// while across blocks the two merge, and the layer comes after the language's four.
+#include "monotypist.storage.dtsi"
