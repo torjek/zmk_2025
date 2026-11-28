@@ -19,6 +19,9 @@
 
 #include <behaviors.dtsi>
 #include <behaviors/lpos.dtsi>
+// The layout editor's macros live as keys on the fifth layer, "Macro storage" (monotypist.storage.dtsi).
+#define MT_STORAGE 4
+#include <behaviors/mt_macro.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
 #include <dt-bindings/zmk/bt.h>
@@ -73,6 +76,16 @@
     };
 
     macros {
+        // Does nothing: its name tells the website's layout editor what this firmware can do. Raise the
+        // number when the editor needs something new (honlap/monotypist-public, src/scripts/editor.ts).
+        //   2: one firmware for every language, macros written in the editor ("&tmacro", "&mdata")
+        mt_firmware: mt_firmware {
+            compatible = "zmk,behavior-macro";
+            display-name = "MonoTypist firmware 2";
+            #binding-cells = <0>;
+            bindings = <&none>;
+        };
+
         mac_git: mac_git {
             compatible = "zmk,behavior-macro";
             display-name = "Git status"; // the name ZMK Studio and the site's editor know it by
@@ -107,4 +120,7 @@
 
     // The language's layer tables, generated from layout/<lang>.json.
     #include MT_LAYERS
+
+    // After them, the layer that keeps the layout editor's macros (generated, the same for every language).
+    #include "monotypist.storage.dtsi"
 };

@@ -1,0 +1,25 @@
+# Copyright (c) 2026 MonoTypist
+# SPDX-License-Identifier: MIT
+
+description: |
+  A macro written in the website's layout editor, written "&tmacro N" (N from 0 to 7).
+
+  On press: types macro N, read from the layer "Macro storage" (src/behaviors/behavior_mt_macro.c).
+
+compatible: "zmk,behavior-mt-macro"
+
+include: one_param.yaml
+
+properties:
+  storage-layer:
+    type: int
+    required: true
+    description: The layer that holds the macro steps ("&mdata" on every position).
+  tap-ms:
+    type: int
+    default: 10
+    description: How long each key of a macro is held down.
+  wait-ms:
+    type: int
+    default: 10
+    description: The wait after each key of a macro.

@@ -1,0 +1,23 @@
+/*
+ * Copyright (c) 2026 MonoTypist
+ * SPDX-License-Identifier: MIT
+ *
+ * Include this in a keymap for the layout editor's macros: "&tmacro N" types macro N, which is kept
+ * as "&mdata" keys on the layer MT_STORAGE (define it before including this file).
+ */
+
+/ {
+    behaviors {
+        mdata: macro_data {
+            compatible = "zmk,behavior-mt-data";
+            #binding-cells = <2>;
+            display-name = "Macro data";
+        };
+        tmacro: text_macro {
+            compatible = "zmk,behavior-mt-macro";
+            #binding-cells = <1>;
+            display-name = "Macro";
+            storage-layer = <MT_STORAGE>;
+        };
+    };
+};

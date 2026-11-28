@@ -6,3 +6,14 @@ config ZMK_BEHAVIOR_LPOS
     bool
     default y
     depends on DT_HAS_ZMK_BEHAVIOR_LPOS_ENABLED
+
+# The layout editor's macros: on when a keymap includes <behaviors/mt_macro.dtsi>.
+config ZMK_BEHAVIOR_MT_MACRO
+    bool
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_MT_MACRO_ENABLED
+
+config ZMK_BEHAVIOR_MT_DATA
+    bool
+    default y
+    depends on DT_HAS_ZMK_BEHAVIOR_MT_DATA_ENABLED

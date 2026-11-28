@@ -1,0 +1,10 @@
+# Copyright (c) 2026 MonoTypist
+# SPDX-License-Identifier: MIT
+
+description: |
+  Two steps of a layout-editor macro, written "&mdata A B" on the layer "Macro storage".
+  Pressing it does nothing (src/behaviors/behavior_mt_data.c).
+
+compatible: "zmk,behavior-mt-data"
+
+include: two_param.yaml
