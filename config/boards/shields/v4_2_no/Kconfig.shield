@@ -1,0 +1,6 @@
+# The NO MonoTypist. Everything but the language lives in ../monotypist/.
+config SHIELD_V4_2_NO_LEFT
+    def_bool $(shields_list_contains,v4_2_no_left)
+
+config SHIELD_V4_2_NO_RIGHT
+    def_bool $(shields_list_contains,v4_2_no_right)

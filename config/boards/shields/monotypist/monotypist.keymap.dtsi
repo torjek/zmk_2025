@@ -68,6 +68,16 @@
             bindings = <&sk LSHFT>, <&kp CAPSLOCK>;
         };
 
+        // Turning the knob taps what the base layer holds at two positions no switch uses (70: a turn
+        // up, anticlockwise; 71: a turn down, clockwise). ZMK Studio and the website's layout editor
+        // change keys, not the knob's own bindings, so this makes the two turns changeable like keys.
+        // As delivered they hold Page Up and Page Down.
+        knob_turn: knob_turn {
+            compatible = "zmk,behavior-sensor-rotate";
+            #sensor-binding-cells = <0>;
+            bindings = <&lpos BASE 71>, <&lpos BASE 70>; // clockwise, anticlockwise
+        };
+
         inc_dec_msc: behavior_sensor_rotate_msc {
             compatible = "zmk,behavior-sensor-rotate-var";
             #sensor-binding-cells = <2>;
@@ -76,12 +86,13 @@
     };
 
     macros {
-        // Does nothing: its name tells the website's layout editor what this firmware can do. Raise the
-        // number when the editor needs something new (honlap/monotypist-public, src/scripts/editor.ts).
-        //   2: one firmware for every language, macros written in the editor ("&tmacro", "&mdata")
+        // Does nothing: its name gives the firmware's version, which the website's layout editor shows and
+        // checks (honlap/monotypist-public, src/scripts/editor.ts, FIRMWARE). Keep it equal to the release
+        // tag (v1.0.0 -> "1.0"), and raise it with every release.
+        //   1.0: one firmware for every language, macros written in the editor ("&tmacro", "&mdata")
         mt_firmware: mt_firmware {
             compatible = "zmk,behavior-macro";
-            display-name = "MonoTypist firmware 2";
+            display-name = "MonoTypist firmware 1.0";
             #binding-cells = <0>;
             bindings = <&none>;
         };

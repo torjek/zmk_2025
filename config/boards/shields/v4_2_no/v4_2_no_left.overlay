@@ -1,0 +1,2 @@
+/* The left half of the NO MonoTypist: the hardware all languages share. */
+#include "../monotypist/monotypist_left.dtsi"
